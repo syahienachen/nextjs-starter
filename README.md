@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Starter
 
-## Getting Started
+[![CI](https://github.com/syahienachen/nextjs-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/syahienachen/nextjs-starter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-First, run the development server:
+A production-ready starter for Next.js apps. It comes with the tooling I use on real projects, so a new app starts with linting, formatting, tests and CI already working.
+
+## What's inside
+
+| Area         | Tooling                                                                             |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Framework    | [Next.js 16](https://nextjs.org) App Router, React 19                               |
+| Language     | TypeScript in strict mode, `@/*` path alias                                         |
+| Styling      | [Tailwind CSS v4](https://tailwindcss.com) with light and dark themes               |
+| Code quality | ESLint (Next.js rules) and Prettier with Tailwind class sorting                     |
+| Testing      | [Vitest](https://vitest.dev) and Testing Library, 80% coverage threshold            |
+| CI           | GitHub Actions: lint, format check, typecheck, tests and build on every push and PR |
+| Maintenance  | Dependabot for npm packages and GitHub Actions                                      |
+
+## Use this template
+
+1. Click **Use this template** at the top of this page, then **Create a new repository**.
+2. Clone your new repository and install dependencies:
+
+   ```bash
+   git clone https://github.com/<your-username>/<your-repo>.git
+   cd <your-repo>
+   npm install
+   ```
+
+3. Start the dev server and open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Update the name, description and links in `src/config/site.ts`, and the author in `LICENSE`.
+
+Prefer the command line? With the [GitHub CLI](https://cli.github.com):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+gh repo create my-app --template syahienachen/nextjs-starter --clone --private
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command                 | What it does                                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| `npm run dev`           | Start the dev server                                                  |
+| `npm run build`         | Build for production                                                  |
+| `npm start`             | Run the production build                                              |
+| `npm run lint`          | Lint with ESLint                                                      |
+| `npm run format`        | Format every file with Prettier                                       |
+| `npm run format:check`  | Check formatting without changing files                               |
+| `npm run typecheck`     | Generate route types and run the TypeScript compiler                  |
+| `npm test`              | Run the tests once                                                    |
+| `npm run test:watch`    | Run the tests in watch mode                                           |
+| `npm run test:coverage` | Run the tests with a coverage report                                  |
+| `npm run check`         | Run lint, format check, typecheck and coverage, the same checks as CI |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+src/
+├── app/            # Routes, layouts and pages (App Router)
+├── components/     # Reusable UI components, each with its own test
+├── config/         # Site name, description and links
+└── lib/            # Helpers and data
+.github/
+├── workflows/ci.yml
+└── dependabot.yml
+```
 
-To learn more about Next.js, take a look at the following resources:
+Tests live next to the code they cover, as `*.test.ts` or `*.test.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The fastest way to deploy is [Vercel](https://vercel.com/new): import your repository and it detects Next.js with no extra settings. Any host that runs Node.js 20.9 or newer works too, with `npm run build` and `npm start`.
 
-## Deploy on Vercel
+## Requirements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Node.js 20.9 or newer (the repo pins 22 in `.nvmrc`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+[MIT](LICENSE) © [Putra Syahiena](https://putrasyahiena.vercel.app)
